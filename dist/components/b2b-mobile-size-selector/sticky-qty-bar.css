@@ -406,6 +406,21 @@ h5,
   opacity: 0.5;
   cursor: not-allowed;
 }
+.sticky-qty-bar__stickyQtyBar___jfUc8 .sticky-qty-bar__addButton___rSN5A.sticky-qty-bar__loading___ZyjvK:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+.sticky-qty-bar__stickyQtyBar___jfUc8 .sticky-qty-bar__addButton___rSN5A .sticky-qty-bar__btnSpinner___oS1r2 {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--themeAccentL5, #fff);
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: sticky-qty-bar__addBtnSpin___SpNSG 0.7s linear infinite;
+}
 .sticky-qty-bar__stickyQtyBar___jfUc8 .sticky-qty-bar__qtyWrap___vTYHw > div:first-child {
   padding: 8px 12px;
   border: none !important;
@@ -428,6 +443,11 @@ h5,
 }
 .sticky-qty-bar__stickyQtyBar___jfUc8 .sticky-qty-bar__qtyWrap___vTYHw div[class*="quantityControl"] {
   min-width: 0;
+}
+@keyframes sticky-qty-bar__addBtnSpin___SpNSG {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /**color by character**/

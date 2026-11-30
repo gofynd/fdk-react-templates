@@ -1216,18 +1216,23 @@ const AddToCart = ({
                   <>
                     <button
                       type="button"
-                      className={styles.mobileAddToCart}
+                      className={`${styles.mobileAddToCart} ${isCartUpdating || isCartLoading ? styles.loading : ""}`}
                       disabled={
                         !selectedSize ||
                         isOutOfStock ||
                         isCartUpdating ||
                         isCartLoading
                       }
+                      aria-busy={!!(isCartUpdating || isCartLoading)}
                       onClick={(e) => handleIncrement(e, "bar")}
                     >
-                      {isOutOfStock && selectedSize
-                        ? t("resource.b2b.components.size_wrapper.out_of_stock")
-                        : t("resource.b2b.components.size_wrapper.add_to_cart")}
+                      {isCartUpdating || isCartLoading ? (
+                        <span className={styles.btnSpinner} aria-hidden="true" />
+                      ) : isOutOfStock && selectedSize ? (
+                        t("resource.b2b.components.size_wrapper.out_of_stock")
+                      ) : (
+                        t("resource.b2b.components.size_wrapper.add_to_cart")
+                      )}
                     </button>
                     {quantityError.hasError && !isOutOfStock && (
                       <p className={styles.barError}>{quantityError.message}</p>

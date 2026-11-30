@@ -79,6 +79,25 @@
       opacity: 0.5;
       cursor: not-allowed;
     }
+
+    // Shown while the cart call runs, in place of the label. Keeps full colour so the
+    // button reads as busy rather than disabled.
+    &.loading:disabled {
+      opacity: 1;
+      cursor: progress;
+    }
+
+    .btnSpinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      box-sizing: border-box;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: @ThemeAccentL5;
+      border-radius: 50%;
+      vertical-align: middle;
+      animation: addBtnSpin 0.7s linear infinite;
+    }
   }
 
   // The inner controller is the shared B2BSizeQuantityControl. Its own rules use
@@ -113,5 +132,11 @@
     div[class*="quantityControl"] {
       min-width: 0;
     }
+  }
+}
+
+@keyframes addBtnSpin {
+  to {
+    transform: rotate(360deg);
   }
 }

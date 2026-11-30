@@ -40,6 +40,10 @@ function B2BSizeQuantityControll({
   incrementDecrementUnit = 1,
 }) {
   const [quantity, setQuantity] = useState(count);
+  // `quantity` is only the draft while the buyer types. Otherwise the box shows `count`
+  // straight from the cart, so a new number never flashes the old one for a frame
+  // (a state copy synced in an effect lags one paint behind the prop).
+  const [isEditing, setIsEditing] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [hasInternalError, setHasInternalError] = useState(hasError);
   const [internalErrorMessage, setInternalErrorMessage] =
@@ -74,9 +78,20 @@ function B2BSizeQuantityControll({
   // Show tooltip if original text is longer than the limit for the current device
   const shouldShowTooltip = isMobile ? size.length > 20 : size.length > 47;
 
+  // Drop the draft once the cart settles (new count, or the call ended with no change).
   useEffect(() => {
+    if (!isCartUpdating) {
+      setQuantity(count);
+      setIsEditing(false);
+    }
+  }, [count, isCartUpdating]);
+
+  const shownQty = isEditing ? quantity : count;
+
+  const onQtyFocus = () => {
     setQuantity(count);
-  }, [count]);
+    setIsEditing(true);
+  };
 
   useEffect(() => {
     setHasInternalError(hasError);
@@ -119,7 +134,10 @@ function B2BSizeQuantityControll({
 
     if (!currentQty) {
       setQuantity(count);
+      setIsEditing(false);
       clearInternalError();
+    } else if (currentQty === count) {
+      setIsEditing(false);
     } else if (currentQty !== count) {
       let newQty = currentQty;
       let shouldShowError = false;
@@ -199,7 +217,7 @@ function B2BSizeQuantityControll({
             }`}
         >
           <button
-            disabled={isCartUpdating || !serviceable || quantity === 0}
+            disabled={isCartUpdating || !serviceable || shownQty === 0}
             className={styles.decreaseCount}
             onClick={handleDecrement}
             data-testid="qty-decrement"
@@ -225,8 +243,9 @@ function B2BSizeQuantityControll({
                 className={`${styles.qtyInput} ${styles[sizeType]}`}
                 placeholder={placeholder}
                 type="text"
-                value={quantity === 0 ? "" : quantity}
+                value={shownQty === 0 ? "" : shownQty}
                 onChange={onCurrentQtyChange}
+                onFocus={onQtyFocus}
                 onBlur={onQtyLostFocus}
                 onKeyDown={handleKeyDown}
                 readOnly={isCartUpdating || !serviceable}
@@ -236,7 +255,7 @@ function B2BSizeQuantityControll({
           </div>
           <button
             disabled={
-              isCartUpdating || quantity === maxCartQuantity || !serviceable
+              isCartUpdating || shownQty === maxCartQuantity || !serviceable
             }
             className={styles.increaseCount}
             onClick={handleIncrement}

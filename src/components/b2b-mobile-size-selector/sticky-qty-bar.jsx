@@ -64,11 +64,16 @@ function StickyQtyBar({
         ) : (
           <button
             type="button"
-            className={styles.addButton}
+            className={`${styles.addButton} ${isCartUpdating ? styles.loading : ""}`}
             disabled={disabled || isCartUpdating}
+            aria-busy={isCartUpdating}
             onClick={onAddToCart}
           >
-            {addToCartLabel}
+            {isCartUpdating ? (
+              <span className={styles.btnSpinner} aria-hidden="true" />
+            ) : (
+              addToCartLabel
+            )}
           </button>
         )}
       </div>
