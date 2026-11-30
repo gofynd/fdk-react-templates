@@ -17950,6 +17950,33 @@ h5,
   line-height: 1.4;
   text-align: center;
 }
+.size-hints__barHintLink___rQU5s {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% + 32px);
+  min-height: 44px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.size-hints__barHintLink___rQU5s span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.size-hints__barHintLink___rQU5s:active {
+  opacity: 0.8;
+}
+.size-hints__barHintLink___rQU5s:focus-visible {
+  outline: 2px solid var(--buttonPrimary, #4e3f09);
+  outline-offset: -2px;
+}
+.size-hints__barHintChevron___glu3m {
+  font-size: 18px;
+  line-height: 1;
+}
 
 /**color by character**/
 /** Font family **/

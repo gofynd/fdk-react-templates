@@ -23,6 +23,8 @@
  * @param {number} [props.incrementDecrementUnit=1] - Order multiple.
  * @param {boolean} [props.showQuantityHints=true] - Show the min / multiples / max hints; off where the counter already shows the same error.
  * @param {Object} [props.moq] - Product MOQ (`maximum` is used as the last-resort hint).
+ * @param {Function} [props.onLoginClick] - When set, the login hint (part="hint") renders as one
+ *   tappable row with a chevron that calls this, instead of plain text.
  * @param {boolean} [props.showLoginHint=false] - Guests who cannot see full pricing / actions get
  * "Login to view Pricing and access other features" instead of any other suggestion. Pass it
  * only while the buyer is signed out, so it goes away on login.
@@ -69,6 +71,7 @@ function SizeHints({
   moq = null,
   showSavingsHint = true,
   showLoginHint = false,
+  onLoginClick = null,
   showQuantityHints = true,
   childDetails = [],
   formatPrice = (value, symbol) =>
@@ -208,6 +211,20 @@ function SizeHints({
 
   // Only the suggestive line: a slim strip meant to sit right above the sticky bar.
   if (part === "hint") {
+    if (showLoginHint && typeof onLoginClick === "function") {
+      return (
+        <button
+          type="button"
+          className={`${styles.barHint} ${styles.barHintLink} ${className}`}
+          onClick={onLoginClick}
+        >
+          <span>{hint}</span>
+          <span className={styles.barHintChevron} aria-hidden="true">
+            ›
+          </span>
+        </button>
+      );
+    }
     return <p className={`${styles.barHint} ${className}`}>{hint}</p>;
   }
 
