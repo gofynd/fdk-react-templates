@@ -108,7 +108,10 @@ function SizeHints({
     if (canSeeDiscounts && best?.ladder?.is_applicable) {
       // With a pricing tier too, the tier overrides the price, so the slab's own price (and
       // the saving worked out from it) would be wrong. Only the quantity is suggested then.
-      const hasPricingTier = !!best?.pricing_tier?.is_applicable;
+      // The tier can show up as its own block or as the thing that overrode the best price.
+      const hasPricingTier =
+        !!best?.pricing_tier?.is_applicable ||
+        best?.best_price?.override_by === "pricing_tier";
       // Without a tier, only suggest a slab that actually beats what the buyer pays now (a
       // contract or best price can already be lower than the ladder's first slabs).
       const nextSlab = [...(best.ladder.price_slabs || [])]
@@ -147,7 +150,12 @@ function SizeHints({
           }
           return t(`${PREFIX}.${key}`, { ...values, percent });
         }
-        return t(`${PREFIX}.hint_ladder_generic`, { qty: nextSlab.min_qty });
+        // No price to show: only the quantity, counted from what is already in the cart.
+        return productCartQuantity > 0
+          ? t(`${PREFIX}.hint_ladder_add_more_generic`, {
+              count: nextSlab.min_qty - productCartQuantity,
+            })
+          : t(`${PREFIX}.hint_ladder_generic`, { qty: nextSlab.min_qty });
       }
     }
 
