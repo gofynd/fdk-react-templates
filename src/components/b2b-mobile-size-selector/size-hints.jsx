@@ -125,6 +125,25 @@ function SizeHints({
           );
         });
       if (nextSlab) {
+        // With a tier, a percentage slab still says how much the buyer saves (never an amount);
+        // a fixed slab has no percentage to quote, so it only says the price per unit gets lower.
+        if (hasPricingTier) {
+          const tierPercent =
+            nextSlab.ladder_type === "percentage"
+              ? Math.round(Number(nextSlab.ladder_price))
+              : 0;
+          if (tierPercent > 0) {
+            return productCartQuantity > 0
+              ? t(`${PREFIX}.hint_ladder_tier_percent_add_more`, {
+                  count: nextSlab.min_qty - productCartQuantity,
+                  percent: tierPercent,
+                })
+              : t(`${PREFIX}.hint_ladder_tier_percent_buy`, {
+                  qty: nextSlab.min_qty,
+                  percent: tierPercent,
+                });
+          }
+        }
         const slabPrice = hasPricingTier ? null : getSlabPrice(nextSlab);
         if (slabPrice) {
           const percent =
