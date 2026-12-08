@@ -21,10 +21,6 @@ function StickyFooter({
   onCheckoutClick = () => {},
   onPriceDetailsClick = () => {},
   order = {},
-  showQuotation = false,
-  showQuoteLink = false,
-  isMerchantKycApproved = false,
-  onGetQuoteClick = () => {},
 }) {
   const { t } = useGlobalTranslation("translation");
   const fpi = useFPI();
@@ -115,58 +111,30 @@ function StickyFooter({
                 formatLocale(locale, countryCode, true)
               )}
             </div>
-            {/* Quotation on and merchant approved: the quote link takes the place of
-                "View price details"; otherwise price details stay. */}
-            {showQuoteLink && isMerchantKycApproved ? (
-              <button
-                type="button"
-                className={`${styles.viewPriceBtn} ${styles.viewPBtn} ${styles.getQuoteLink}`}
-                onClick={onGetQuoteClick}
-              >
-                {t("resource.b2b.cart_landing.get_quote")}
-              </button>
-            ) : (
-              <div
-                className={`${styles.viewPriceBtn} ${styles.viewPBtn}`}
-                onClick={onPriceDetailsClick}
-              >
-                {t("resource.cart.view_price_details")}
-              </div>
-            )}
-          </div>
-          <div className={styles.stickyFooterActions}>
-            {showQuotation && isMerchantKycApproved && (
-              <button
-                className={`${styles.getQuoteBtn} ${styles.checkoutButton}`}
-                onClick={onGetQuoteClick}
-                title={t("resource.b2b.cart_landing.get_quote")}
-              >
-                <span className={styles.actionLabel}>
-                  {t("resource.b2b.cart_landing.get_quote")}
-                </span>
-              </button>
-            )}
-            <button
-              className={`${styles.cartCheckoutBtn} ${styles.priceContainerMobileCheckoutBtn} ${styles.checkoutButton}`}
-              disabled={
-                !isValid || isOutOfStock || isNotServicable || !order?.enabled
-              }
-              onClick={onCheckoutClick}
-              title={t("resource.section.cart.checkout_button_caps")}
+            <div
+              className={`${styles.viewPriceBtn} ${styles.viewPBtn}`}
+              onClick={onPriceDetailsClick}
             >
-              <span className={styles.actionLabel}>
-                {t("resource.section.cart.checkout_button_caps")}
-              </span>
-              <SvgWrapper
-                svgSrc="angle-right"
-                className={`${styles.actionIcon} ${
-                  isRunningOnClient() && document.dir === "rtl"
-                    ? styles.rotate180
-                    : ""
-                }`}
-              />
-            </button>
+              {t("resource.cart.view_price_details")}
+            </div>
           </div>
+          <button
+            className={`${styles.cartCheckoutBtn} ${styles.priceContainerMobileCheckoutBtn} ${styles.checkoutButton}`}
+            disabled={
+              !isValid || isOutOfStock || isNotServicable || !order?.enabled
+            }
+            onClick={onCheckoutClick}
+          >
+            {t("resource.section.cart.checkout_button_caps")}
+            <SvgWrapper
+              svgSrc="angle-right"
+              className={
+                isRunningOnClient() && document.dir === "rtl"
+                  ? styles.rotate180
+                  : ""
+              }
+            />
+          </button>
         </div>
       )}
     </div>
