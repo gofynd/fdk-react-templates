@@ -393,6 +393,14 @@ h5,
     display: none !important;
   }
 }
+@keyframes product-card__shimmerSlide___JomyY {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
 .product-card__productCard___VMIjd {
   display: flex;
   flex-direction: column;
@@ -667,33 +675,51 @@ h5,
 .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__priceShimmer___N2fQp .product-card__shimmerLine___SvxKL {
   height: 24px;
   width: 60%;
-  background: linear-gradient(90deg, #f8f8f8 25%, #f0f0f0 50%, #f8f8f8 75%);
-  background-size: 200% 100%;
   border-radius: 4px;
-  animation: product-card__shimmer___WKnoj 1.5s infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f8f8f8;
 }
-@keyframes product-card__shimmer___WKnoj {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
+.product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__priceShimmer___N2fQp .product-card__shimmerLine___SvxKL::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent 0%, #f0f0f0 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: product-card__shimmerSlide___JomyY 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__priceShimmer___N2fQp .product-card__shimmerLine___SvxKL::after {
+    animation: none;
   }
 }
 .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__addToCartShimmer___rZztm {
   height: 40px;
   width: 100%;
-  background: linear-gradient(90deg, #f8f8f8 25%, #f0f0f0 50%, #f8f8f8 75%);
-  background-size: 200% 100%;
   border-radius: var(--buttonRadius, 0px);
-  animation: product-card__addToCartShimmer___rZztm 1.5s infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f8f8f8;
 }
-@keyframes product-card__addToCartShimmer___rZztm {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
+.product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__addToCartShimmer___rZztm::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent 0%, #f0f0f0 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: product-card__shimmerSlide___JomyY 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__addToCartShimmer___rZztm::after {
+    animation: none;
   }
 }
 .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__productDesc___nZT4A .product-card__badge_section___oCvvP {
@@ -734,9 +760,26 @@ h5,
   width: 100%;
   min-width: 120px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: product-card__priceShimmerAnim___BCfLI 1.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+.product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__addToCartShimmer___rZztm::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent 0%, #e8e8e8 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: product-card__shimmerSlide___JomyY 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__addToCartShimmer___rZztm::after {
+    animation: none;
+  }
 }
 .product-card__productCard___VMIjd .product-card__productDescContainer___S8oiv .product-card__b2bAvailableOffers____mEsn {
   background: var(--buttonSecondary, #fff);
@@ -998,25 +1041,51 @@ h5,
   border-radius: 4px;
   padding: 4px 8px;
   box-sizing: border-box;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: product-card__priceShimmerAnim___BCfLI 1.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+.product-card__priceShimmer___N2fQp .product-card__priceShimmerBadge___Zdsm0::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent 0%, #e8e8e8 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: product-card__shimmerSlide___JomyY 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__priceShimmer___N2fQp .product-card__priceShimmerBadge___Zdsm0::after {
+    animation: none;
+  }
 }
 .product-card__priceShimmer___N2fQp .product-card__priceShimmerLine___xelir {
   height: 20px;
   width: 40%;
   min-width: 80px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
-  background-size: 200% 100%;
-  animation: product-card__priceShimmerAnim___BCfLI 1.5s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f0f0f0;
 }
-@keyframes product-card__priceShimmerAnim___BCfLI {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
+.product-card__priceShimmer___N2fQp .product-card__priceShimmerLine___xelir::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent 0%, #e8e8e8 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: product-card__shimmerSlide___JomyY 1.5s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card__priceShimmer___N2fQp .product-card__priceShimmerLine___xelir::after {
+    animation: none;
   }
 }
 .product-card__mobileScrollContainer___GnjgW {
