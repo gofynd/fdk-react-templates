@@ -27,7 +27,6 @@ The `FyImage` component is a responsive image loader that supports lazy loading,
 | `showOverlay`       | `boolean`        | `false`          | Whether to display an overlay over the image.                               |
 | `overlayColor`      | `string`         | `#ffffff`        | The color of the overlay.                                                   |
 | `sources`           | `array`          | Breakpoint sizes | Breakpoint sizes for responsive image loading.                              |
-| `sizes`             | `string`         | `undefined`      | Optional `sizes` attribute for the `<img>`. Set it when the image renders narrower than the viewport so a smaller `srcset` candidate is picked. |
 | `isLazyLoaded`      | `boolean`        | `true`           | Whether the image should be lazy-loaded.                                     |
 | `blurWidth`         | `number`         | `50`             | The width of the blurred image used in lazy loading.                         |
 | `customClass`       | `string`         | `""`             | Custom class for styling the image container.                                |
