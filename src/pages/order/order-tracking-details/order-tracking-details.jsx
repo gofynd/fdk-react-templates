@@ -14,7 +14,6 @@ import PaymentLinkSuccess from "../../../assets/images/payment-link-success.svg"
 import { priceFormatCurrencySymbol } from "../../../helper/utils";
 
 function OrderTrackingDetails({
-  fpi,
   invoiceDetails,
   isLoading,
   orderShipments,
