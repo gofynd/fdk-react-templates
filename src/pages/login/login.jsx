@@ -26,6 +26,7 @@ function Login({
   onLoginFormSubmit = () => {},
 
   mobileInfo,
+  countryIso,
   submittedMobile,
   setSubmittedMobile,
   otpResendTime,
@@ -37,6 +38,7 @@ function Login({
 
   loginButtonText,
   isForgotPassword,
+  isEmailOnly = false,
   passwordError,
   onForgotPasswordClick,
   getOtpLoading,
@@ -100,6 +102,7 @@ function Login({
             {...{
               loginButtonText,
               isForgotPassword,
+              isEmailOnly,
               onForgotPasswordClick,
               onLoginFormSubmit,
               isTermsAccepted,
@@ -111,6 +114,7 @@ function Login({
           <LoginOtp
             {...{
               mobileInfo,
+              countryIso,
               submittedMobile,
               setSubmittedMobile,
               otpResendTime,

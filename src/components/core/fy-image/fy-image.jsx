@@ -18,9 +18,6 @@
  * @param {string} [props.customClass] - Custom CSS class for additional styling.
  * @param {Object} [props.globalConfig] - Global configuration object for additional settings.
  * @param {boolean} props.defer - Determines if the image loading should be deferred.
- * @param {string} [props.sizes] - Optional `sizes` attribute for the <img>. Pass it when the image renders
- *   narrower than the viewport so the browser picks a smaller candidate from the srcset. Omitted by default,
- *   which keeps the browser's default (100vw) behaviour.
  * @param {Object} ref - A React ref object for accessing the DOM element.
  *
  * @returns {JSX.Element} A JSX element representing the image container with the configured properties and behaviors.
@@ -80,7 +77,6 @@ const FyImage = forwardRef(
       defer = true,
       overlayCustomClass,
       onLoad = ()=>{},
-      sizes,
     },
     ref
   ) => {
@@ -127,7 +123,7 @@ const FyImage = forwardRef(
 
       const key = searchStringInArray(url, IMAGE_SIZES);
 
-      return (sources ?? [])
+      return sources
         .reduce((srcset, s) => {
           let src = url;
           if (key && s?.width) {
@@ -143,14 +139,11 @@ const FyImage = forwardRef(
       if (!isImageResizable) {
         return [];
       }
-      // Derived values go on a copy: `sources` is caller-owned (and may be a
-      // shared/frozen constant), so writing media/srcset onto it would leak
-      // state across instances.
-      return (sources ?? []).map((source) => ({
-        ...source,
-        media: getMedia(source),
-        srcset: getUrl(source.width, source.url),
-      }));
+      return sources?.map((source) => {
+        source.media = getMedia(source);
+        source.srcset = getUrl(source.width, source.url);
+        return source;
+      });
     };
 
     const getMedia = (source) => {
@@ -213,12 +206,11 @@ const FyImage = forwardRef(
           <img
             className={`fx-image ${styles.fyImg} ${styles.firefoxAltFix}`}
             srcSet={fallbackSrcset()}
-            sizes={sizes}
             src={getSrc()}
             // Firefox fix: Start with empty alt, add proper alt after load
             alt=""
             title={alt} // Accessibility: tooltip still works
-            aria-label={alt || "Product image"} // Screen readers: real alt when available
+            aria-label="Product image" // Screen readers
             onError={onError}
             onLoad={(e) => {
               // Add proper alt text after image loads
