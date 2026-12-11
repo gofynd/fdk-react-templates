@@ -17,10 +17,7 @@
 import React, { useState, useMemo } from "react";
 import * as styles from "./shipments-update-item.less";
 import QuantityCtrl from "./quantity-ctrl/quantity-ctrl";
-import {
-  numberWithCommas,
-  priceFormatCurrencySymbol,
-} from "../../helper/utils";
+import { numberWithCommas } from "../../helper/utils";
 import { useGlobalTranslation } from "fdk-core/utils";
 import { getProductImgAspectRatio } from "../../helper/utils";
 import { BagImage, BundleBagImage } from "../bag/bag";
@@ -35,20 +32,19 @@ function ShipmentUpdateItem({
   globalConfig,
   allBags,
   updatedQuantity = () => {},
-  allowQuantityChange = true,
 }) {
   const { t } = useGlobalTranslation("translation");
   const [showQuantityError, setShowQuantityError] = useState(false);
-  const [showQuantity, setshowQuantity] = useState(allowQuantityChange);
+  const [showQuantity, setshowQuantity] = useState(true);
   const [currQuantity, setcurrQuantity] = useState(quantity);
 
+  const priceFormatCurrencySymbol = (symbol, price) => {
+    const hasAlphabeticCurrency = /^[A-Za-z]+$/.test(symbol);
+    return hasAlphabeticCurrency ? `${symbol} ${price}` : `${symbol}${price}`;
+  };
+
   const getPriceFormat = (symbol, price) => {
-    return priceFormatCurrencySymbol(
-      symbol,
-      price,
-      undefined,
-      item?.prices?.currency_code
-    );
+    return priceFormatCurrencySymbol(symbol, price);
   };
 
   const getCurrencySymbol = (item) => {
@@ -189,16 +185,11 @@ function ShipmentUpdateItem({
               globalConfig={globalConfig}
             />
             <div className={`${styles.bagInfo}`}>
-              <div className={styles.itemDetails}>
+              <div>
                 <div className={`${styles.brandName} ${styles.boldxxxs}`}>
                   {brand}
                 </div>
-                <div
-                  className={`${styles.itemName} ${styles.lightxxxs}`}
-                  title={name}
-                >
-                  {name}
-                </div>
+                <div className={`${styles.lightxxxs}`}>{name}</div>
               </div>
               <div className={`${styles.sizeQuantityContainer}`}>
                 {size && (

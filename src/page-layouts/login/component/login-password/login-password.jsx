@@ -3,8 +3,6 @@ import { useForm, Controller } from "react-hook-form";
 import {
   checkIfNumber,
   translateDynamicLabel,
-  validateEmailField,
-  validatePhone,
   validatePasswordField,
 } from "../../../../helper/utils";
 import * as styles from "./login-password.less";
@@ -20,10 +18,6 @@ function loginPassword({
   onLoginFormSubmit = () => {},
   isTermsAccepted = false,
   setShowConsentTooltip = () => {},
-  // When true the identifier field is labelled "Email" and accepts an email
-  // address only (typing digits no longer switches it to a phone field).
-  // Defaults to false so existing consumers keep "Email or Phone".
-  isEmailOnly = false,
 }) {
   const { t } = useGlobalTranslation("translation");
   const usernameInputId = useId();
@@ -56,7 +50,6 @@ function loginPassword({
     setFocus,
     formState: { errors, isValid },
   } = useForm({
-    mode: "onChange",
     defaultValues: {
       username: "",
       phone: {
@@ -78,28 +71,12 @@ function loginPassword({
     }
   }, [error]);
 
-  // Switching to email-only (e.g. header country changed) must also leave the
-  // phone input if the customer had already typed digits into it.
   useEffect(() => {
-    if (isEmailOnly && showInputNumber) {
-      setShowInputNumber(false);
-      setValue("username", getValues("phone")?.mobile || "", {
-        shouldValidate: true,
-      });
-    }
-  }, [isEmailOnly]);
-
-  useEffect(() => {
-    if (!isEmailOnly && checkIfNumber(watch("username"))) {
-      const mobile = watch("username");
-      setValue("phone", {
-        ...getValues("phone"),
-        mobile,
-        isValidNumber: validatePhone(mobile),
-      });
+    if (checkIfNumber(watch("username"))) {
+      setValue("phone.mobile", watch("username"));
       setShowInputNumber(true);
     }
-  }, [watch("username"), isEmailOnly]);
+  }, [watch("username")]);
 
   useEffect(() => {
     if (errors?.root) {
@@ -115,9 +92,7 @@ function loginPassword({
     const data = {
       username: showInputNumber
         ? `${phone.countryCode}${phone.mobile}`
-        : isEmailOnly
-          ? username?.trim()
-          : username,
+        : username,
       password,
     };
     onLoginFormSubmit(data);
@@ -149,27 +124,16 @@ function loginPassword({
           className={`${styles.loginInputGroup} ${errors?.username || errors?.phone || errors?.root ? styles.error : ""}`}
         >
           <label className={styles.loginInputTitle} htmlFor={usernameInputId}>
-            {isEmailOnly
-              ? t("resource.common.email")
-              : t("resource.auth.login.email_or_phone")}
+            {t("resource.auth.login.email_or_phone")}
           </label>
           {!showInputNumber ? (
             <input
               id={usernameInputId}
-              type={isEmailOnly ? "email" : "text"}
-              {...(isEmailOnly
-                ? { autoComplete: "email", inputMode: "email" }
-                : {})}
+              type="text"
               {...register("username", {
                 validate: (value) => {
                   if (showInputNumber) {
                     return true;
-                  }
-                  if (isEmailOnly) {
-                    return (
-                      validateEmailField(value?.trim()) ||
-                      t("resource.common.please_enter_valid_email_address")
-                    );
                   }
                   return !!value || t("resource.common.enter_valid_username");
                 },
@@ -260,7 +224,7 @@ function loginPassword({
       <button
         className={styles.loginButton}
         type="submit"
-        disabled={!isValid}
+        disabled={showInputNumber && !watch("phone")?.isValidNumber}
       >
         {translateDynamicLabel(loginButtonText, t) ||
           t("resource.auth.login.login_caps")}
