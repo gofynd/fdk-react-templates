@@ -49,6 +49,7 @@ export default App;
 - **loginButtonText** (string, optional): Text for the login button (default is "LOGIN").
 - **error** (object, optional): Error message to display at the top of the form (if any).
 - **isForgotPassword** (boolean, optional): If true, shows the "Forgot Password?" button (default is true).
+- **isEmailOnly** (boolean, optional): If true, the identifier field is labelled "Email", accepts a valid email address only, and no longer switches to a phone input when digits are typed (default is false: "Email or Phone").
 - **onForgotPasswordClick** (function, optional): Callback for when the "Forgot Password?" button is clicked.
 - **onLoginFormSubmit** (function, optional): Callback for submitting the login form with the username (or phone number) and password.
 
