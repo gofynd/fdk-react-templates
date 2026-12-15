@@ -215,7 +215,7 @@ function ShipmentTracking({
           <Fragment key={`${item?.text}_${index}`}>
             {item?.type === "internal" ? (
               <>
-              {index === 0 && (
+              {index === 0 && shipmentInfo?.can_return && (
                   <div
                     className={`${styles.productExchangeBox} productExchangeContainer`}
                   />
