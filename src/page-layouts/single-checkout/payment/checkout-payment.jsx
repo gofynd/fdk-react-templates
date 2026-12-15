@@ -20,13 +20,10 @@ function CheckoutPayment({
   customClassName,
   isCouponApplied,
   redirectPaymentOptions,
+  setMopPayload,
   isCouponValid,
   setIsCouponValid,
   inValidCouponData,
-  neftFileUpload = { state: {}, upload: () => {}, reset: () => {} },
-  rtgsFileUpload = { state: {}, upload: () => {}, reset: () => {} },
-  beforePaymentContent = null,
-  paymentContentOverride = null,
 }) {
   const { t } = useGlobalTranslation("translation");
   const [showFailedMessage, setShowFailedMessage] = useState(false);
@@ -39,8 +36,6 @@ function CheckoutPayment({
     setErrorMessage,
     enableLinkPaymentOption,
     getTotalValue,
-    isCreditNoteApplied,
-    isLoading,
   } = payment;
   const isMobile = useMobile();
 
@@ -118,22 +113,20 @@ function CheckoutPayment({
       setTimerId(null);
     }
   };
-  console.log("firstone connected");
+
   return (
     <>
       <div
-        className={`${styles.paymentContainer} ${!showPayment ? styles.hidePayment : ""} ${enableLinkPaymentOption ? styles.unsetMarginTop : ""} ${getTotalValue?.() === 0 && !isCreditNoteApplied && !isLoading ? styles.disabledPayment : ""}`}
+        className={`${styles.paymentContainer} ${!showPayment ? styles.hidePayment : ""} ${enableLinkPaymentOption ? styles.unsetMarginTop : ""} ${getTotalValue?.() === 0 ? styles.disabledPayment : ""}`}
       >
         {showPayment ? (
           <>
-            {!paymentContentOverride && (
-              <div className={styles.creditNote}>
-                <CreditNote
-                  data={payment?.partialPaymentOption}
-                  updateStoreCredits={payment?.updateStoreCredits}
-                />
-              </div>
-            )}
+            <div className={styles.creditNote}>
+              <CreditNote
+                data={payment?.partialPaymentOption}
+                updateStoreCredits={payment?.updateStoreCredits}
+              />
+            </div>
             <div
               className={`${styles.paymentHeaderSelect} ${customClassName} ${enableLinkPaymentOption ? styles.unsetBorder : ""}`}
             >
@@ -158,23 +151,20 @@ function CheckoutPayment({
               </div>
             )}
             <CheckoutPaymentContent
-                payment={payment}
-                loader={loader}
-                handleShowFailedMessage={handleShowFailedMessage}
-                onPriceDetailsClick={onPriceDetailsClick}
-                breakUpValues={breakUpValues}
-                removeDialogueError={hideFailedMessage}
-                setCancelQrPayment={setCancelQrPayment}
-                juspayErrorMessage={juspayErrorMessage}
-                isCouponApplied={isCouponApplied}
-                isCouponValid={isCouponValid}
-                setIsCouponValid={setIsCouponValid}
-                inValidCouponData={inValidCouponData}
-                neftFileUpload={neftFileUpload}
-                rtgsFileUpload={rtgsFileUpload}
-                beforePaymentContent={beforePaymentContent}
-                paymentContentOverride={paymentContentOverride}
-              ></CheckoutPaymentContent>
+              payment={payment}
+              loader={loader}
+              handleShowFailedMessage={handleShowFailedMessage}
+              onPriceDetailsClick={onPriceDetailsClick}
+              breakUpValues={breakUpValues}
+              removeDialogueError={hideFailedMessage}
+              setCancelQrPayment={setCancelQrPayment}
+              juspayErrorMessage={juspayErrorMessage}
+              isCouponApplied={isCouponApplied}
+              setMopPayload={setMopPayload}
+              isCouponValid={isCouponValid}
+              setIsCouponValid={setIsCouponValid}
+              inValidCouponData={inValidCouponData}
+            ></CheckoutPaymentContent>
           </>
         ) : (
           <div className={styles.reviewHeaderUnselect}>
