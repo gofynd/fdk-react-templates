@@ -28,10 +28,17 @@ function SinglePageShipment({
   payment,
   getDeliveryPromise,
   redirectPaymentOptions,
+  globalConfig,
 }) {
   const { t } = useGlobalTranslation("translation");
   const navigate = useNavigate();
-  const { proceedToPay, getTotalValue, isLoading, isPaymentLoading } = payment;
+  const {
+    proceedToPay,
+    getTotalValue,
+    isLoading,
+    isPaymentLoading,
+    isCreditNoteApplied,
+  } = payment;
   const getShipmentCount = shipments?.length || 0;
 
   const editShipment = () => {
@@ -72,7 +79,7 @@ function SinglePageShipment({
               <div
                 className={styles.proceedPay}
                 onClick={() => {
-                  if (getTotalValue?.() === 0) {
+                  if (getTotalValue?.() === 0 && !isCreditNoteApplied) {
                     proceedToPay("PP", {});
                   } else {
                     redirectPaymentOptions();
@@ -83,8 +90,9 @@ function SinglePageShipment({
                   opacity: isPaymentLoading ? 0.5 : 1,
                   pointerEvents: isPaymentLoading ? "none" : "auto",
                 }}
+                data-testid="proceed-pay-button"
               >
-                {getTotalValue?.() === 0
+                {getTotalValue?.() === 0 && !isCreditNoteApplied
                   ? "Place Order "
                   : t("resource.checkout.proceed_to_pay")}
               </div>
@@ -104,10 +112,12 @@ function SinglePageShipment({
             redirectPaymentOptions={redirectPaymentOptions}
             loader={loader}
             isPaymentLoading={isPaymentLoading}
+            isCreditNoteApplied={isCreditNoteApplied}
+            globalConfig={globalConfig}
           ></SingleShipmentContent>
           <StickyPayNow
             btnTitle={
-              getTotalValue?.() === 0
+              getTotalValue?.() === 0 && !isCreditNoteApplied
                 ? "PLACE ORDER"
                 : t("resource.checkout.proceed_to_pay_caps")
             }
@@ -117,7 +127,7 @@ function SinglePageShipment({
             loader={loader}
             isPaymentLoading={isPaymentLoading}
             proceedToPay={() => {
-              if (getTotalValue?.() === 0) {
+              if (getTotalValue?.() === 0 && !isCreditNoteApplied) {
                 proceedToPay("PP", {});
               } else {
                 redirectPaymentOptions();
@@ -144,10 +154,14 @@ function SinglePageShipment({
                     {t("resource.checkout.order_summary")}
                   </div>
                   <div className={styles.address}>
-                    {getShipmentCount > 1
-                      ? getShipmentCount +
-                        ` ${t("resource.common.shipments_plural")}`
-                      : getShipmentCount + ` ${t("resource.common.shipments")}`}
+                    {isShipmentLoading ? (
+                      <Shimmer height="12px" width="120px" />
+                    ) : (
+                      getShipmentCount > 1
+                        ? getShipmentCount +
+                          ` ${t("resource.common.shipments_plural")}`
+                        : getShipmentCount + ` ${t("resource.common.shipments")}`
+                    )}
                   </div>
                 </div>
               </div>
@@ -157,10 +171,17 @@ function SinglePageShipment({
                 </div>
                 {getTotalValue?.() === 0 && (
                   <button
-                    className={`${styles.commonBtn} ${styles.payBtn}`}
-                    onClick={() => proceedToPay("PP", {})}
+                    className={`${styles.payBtn} ${styles.commonBtn}`}
+                    onClick={() =>
+                      proceedToPay(
+                        !isCreditNoteApplied ? "PP" : "CREDITNOTE",
+                        {}
+                      )
+                    }
                   >
-                    PLACE ORDER
+                    {!isPaymentLoading
+                      ? t("resource.checkout.place_order")
+                      : loader}
                   </button>
                 )}
               </div>

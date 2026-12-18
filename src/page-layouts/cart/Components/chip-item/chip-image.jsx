@@ -3,8 +3,7 @@ import FyImage from "../../../../components/core/fy-image/fy-image";
 import { getProductImgAspectRatio } from "../../../../helper/utils";
 import * as styles from "./chip-image.less";
 
-export default function ChipImage({ product, imageWidth, globalConfig }) {
-  const resolvedImageWidth = Math.max(imageWidth || 0, 540);
+export default function ChipImage({ product, type, imageWidth, globalConfig }) {
   const aspectRatio = getProductImgAspectRatio(globalConfig);
   const productImages = product?.images
     ?.map((image) => image?.url)
@@ -36,9 +35,9 @@ export default function ChipImage({ product, imageWidth, globalConfig }) {
       customClass={styles.itemImg}
       src={productImages?.[0]}
       alt={product?.name}
-      sources={[{ width: resolvedImageWidth }]}
+      sources={[{ width: imageWidth }]}
       aspectRatio={aspectRatio}
-      isImageFill
+      isImageFill={globalConfig?.img_fill}
     />
   );
-};
+}
