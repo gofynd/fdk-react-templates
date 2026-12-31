@@ -6447,6 +6447,35 @@ h5,
   color: var(--errorText, #ff3333);
   line-height: 1.4;
 }
+.b2b-credit-payment__creditReadyBadgeInfo___QY6fr {
+  border-color: var(--informationText, #d28f51);
+  background-color: var(--informationBackground, #ebd3bc);
+}
+.b2b-credit-payment__creditReadyBadgeInfo___QY6fr span {
+  color: var(--informationText, #d28f51) !important;
+}
+.b2b-credit-payment__consentRequiredMsg___S7Hoi {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--textBody, #3c3131);
+  line-height: 1.4;
+}
+.b2b-credit-payment__reviewTermsBtn___fzoJD {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--buttonPrimary, #4e3f09);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.b2b-credit-payment__reviewTermsBtn___fzoJD:focus-visible {
+  outline: 2px solid var(--buttonPrimary, #4e3f09);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .b2b-credit-payment__orderAmountRow___tEBe7 {
   background-color: var(--themeAccentL4, #f9f6f0);
   border: 1px solid var(--dividerStokes, #d4d1d1);

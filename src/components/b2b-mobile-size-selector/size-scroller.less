@@ -79,65 +79,6 @@
     }
   }
 
-  // Opt-in wrapping grid (`layout="grid"`, desktop PDP): all cards visible, nothing scrolls.
-  // Only applies when the container carries the `grid` class, so scroll mode is untouched.
-  &.grid {
-    display: block;
-
-    .title {
-      display: none;
-    }
-
-    .scrollArea {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-      gap: 10px;
-      overflow: visible;
-      padding: 8px 4px 4px;
-      scroll-snap-type: none;
-    }
-
-    .sizeCard {
-      min-width: 0;
-      max-width: none;
-      min-height: 96px;
-      padding: 12px;
-      scroll-snap-align: none;
-      transition:
-        border-color 0.15s ease,
-        background-color 0.15s ease;
-
-      &:hover:not(:disabled):not(.selected) {
-        border-color: @ButtonPrimary;
-      }
-
-      &.selected {
-        border-width: 2px;
-        padding: 11px;
-        box-shadow: none;
-      }
-    }
-
-    .sizeLabel {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .statusLabel {
-      color: @ErrorText;
-      margin-top: auto;
-    }
-
-    .badge {
-      top: 8px;
-      right: 8px;
-    }
-
-    .discount {
-      color: @SaleDiscountText;
-    }
-  }
-
   .statusLabel {
     font-size: 11px;
     font-weight: 500;

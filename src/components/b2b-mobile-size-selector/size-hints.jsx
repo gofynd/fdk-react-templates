@@ -146,13 +146,11 @@ function SizeHints({
         }
         const slabPrice = hasPricingTier ? null : getSlabPrice(nextSlab);
         if (slabPrice) {
-          // Only a percentage slab states a saving, and it is the slab's own discount (the ladder
-          // table shows the same number). A fixed slab just states its price: a saving worked out
-          // from the MRP would add the product's regular discount on top.
           const percent =
-            nextSlab.ladder_type === "percentage" &&
-            Number(nextSlab.ladder_price) > 0
-              ? Math.round(Number(nextSlab.ladder_price))
+            display?.marked > slabPrice
+              ? Math.round(
+                  ((display.marked - slabPrice) / display.marked) * 100
+                )
               : 0;
           const values = {
             qty: nextSlab.min_qty,

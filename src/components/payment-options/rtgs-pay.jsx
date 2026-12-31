@@ -395,7 +395,6 @@ function RtgsPay({
                 isPaymentLoading={isPaymentLoading}
                 loader={loader}
                 proceedToPay={handlePlaceOrder}
-                btnTitle={t("resource.checkout.place_order")}
               />
             ) : (
               <button

@@ -17,11 +17,6 @@
  * still counts as visible, so its data can load just before it scrolls into view.
  * @param {boolean} [props.compact=false] - Label-only cards of one uniform width (sized to the
  * longest label), for lists without per-size prices. Out-of-stock cards are struck through.
- * @param {"scroll"|"grid"} [props.layout="scroll"] - "scroll" (default) is the horizontally scrolling
- * row used on mobile. "grid" is an opt-in wrapping grid for the desktop PDP: every card is visible,
- * nothing scrolls, and the elements carry `data-part` hooks (`size-grid`, `size-card`, `size-label`,
- * `size-price`, `size-mrp`, `size-discount`, `size-badge`, `size-status`, `size-tag`). Neither the
- * `grid` class nor the `data-part` attributes are rendered in "scroll" mode.
  * @param {string} [props.className] - Extra class for the container.
  *
  * @returns {JSX.Element} A horizontally scrollable list of size cards.
@@ -37,12 +32,8 @@ function SizeScroller({
   onVisibleChange,
   visibleMargin = 160,
   compact = false,
-  layout = "scroll",
   className = "",
 }) {
-  const isGrid = layout === "grid";
-  // data-part only exists in grid mode; undefined renders no attribute at all.
-  const part = (name) => (isGrid ? name : undefined);
   const selectedRef = useRef(null);
   const scrollAreaRef = useRef(null);
   const cardRefs = useRef(new Map());
@@ -61,8 +52,6 @@ function SizeScroller({
   const selectedValue = sizes.find((size) => size?.isSelected)?.value;
 
   useEffect(() => {
-    // Every card is already on screen in grid mode, so nothing needs to scroll.
-    if (isGrid) return;
     selectedRef.current?.scrollIntoView?.({
       behavior: "smooth",
       block: "nearest",
@@ -100,15 +89,12 @@ function SizeScroller({
 
   return (
     <div
-      className={`${styles.sizeScroller} ${compact ? styles.compact : ""} ${className}${
-        isGrid ? ` ${styles.grid}` : ""
-      }`}
+      className={`${styles.sizeScroller} ${compact ? styles.compact : ""} ${className}`}
     >
       {title && <p className={styles.title}>{title}</p>}
       <div
         ref={scrollAreaRef}
         className={styles.scrollArea}
-        data-part={part("size-grid")}
         role="listbox"
         aria-label={title}
       >
@@ -119,7 +105,6 @@ function SizeScroller({
             role="option"
             aria-selected={!!size.isSelected}
             data-size-value={size.value}
-            data-part={part("size-card")}
             ref={(el) => {
               if (el) cardRefs.current.set(String(size.value), el);
               else cardRefs.current.delete(String(size.value));
@@ -131,34 +116,19 @@ function SizeScroller({
             onClick={() => onSelect(size)}
           >
             {Number(size.quantity) > 0 && (
-              <span
-                className={styles.badge}
-                data-part={part("size-badge")}
-                data-long={Number(size.quantity) > 99 ? "true" : undefined}
-              >
-                {/* Capped so a big quantity never stretches the badge. */}
-                {Number(size.quantity) > 99 ? "100+" : size.quantity}
-              </span>
+              <span className={styles.badge}>{size.quantity}</span>
             )}
-            <span className={styles.sizeLabel} data-part={part("size-label")}>
-              {size.display}
-            </span>
+            <span className={styles.sizeLabel}>{size.display}</span>
             {size.statusLabel ? (
-              <span className={styles.statusLabel} data-part={part("size-status")}>
-                {size.statusLabel}
-              </span>
+              <span className={styles.statusLabel}>{size.statusLabel}</span>
             ) : size.isPriceLoading && !size.priceLabel ? (
               <span className={styles.priceShimmer} aria-hidden="true" />
             ) : (
               size.priceLabel && (
                 <span className={styles.priceRow}>
-                  <span className={styles.price} data-part={part("size-price")}>
-                    {size.priceLabel}
-                  </span>
+                  <span className={styles.price}>{size.priceLabel}</span>
                   {size.mrpLabel && (
-                    <span className={styles.mrp} data-part={part("size-mrp")}>
-                      {size.mrpLabel}
-                    </span>
+                    <span className={styles.mrp}>{size.mrpLabel}</span>
                   )}
                 </span>
               )
@@ -168,15 +138,12 @@ function SizeScroller({
                 className={`${styles.priceBadge} ${
                   size.badgeType === "quotation" ? styles.quotation : ""
                 }`}
-                data-part={part("size-tag")}
               >
                 {size.badgeLabel}
               </span>
             )}
             {!size.statusLabel && size.discountLabel && !size.badgeLabel && (
-              <span className={styles.discount} data-part={part("size-discount")}>
-                {size.discountLabel}
-              </span>
+              <span className={styles.discount}>{size.discountLabel}</span>
             )}
           </button>
         ))}

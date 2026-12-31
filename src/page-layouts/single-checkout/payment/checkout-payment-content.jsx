@@ -79,6 +79,8 @@ function CheckoutPaymentContent({
     isUPIError,
     mopSelectionLoading,
     creditPaymentData,
+    onCreditReviewTerms,
+    onCreditPayOverdue,
   } = payment;
 
   // destructure exactly what the JSX (and the local prop-bundles) needs
@@ -530,6 +532,11 @@ function CheckoutPaymentContent({
             getTotalValue={getTotalValue}
             availableCredit={creditPaymentData?.availableCredit}
             isActive={creditPaymentData?.isActive}
+            consentRequired={creditPaymentData?.consentRequired === true}
+            onReviewTerms={onCreditReviewTerms}
+            overdueBlocked={creditPaymentData?.overdueBlocked === true}
+            overdueAmount={creditPaymentData?.overdueAmount}
+            onPayOverdue={onCreditPayOverdue}
             lender={creditPaymentData?.lender}
             proceedToPay={proceedToPay}
             acceptOrder={acceptOrder}

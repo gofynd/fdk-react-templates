@@ -102,6 +102,43 @@
   line-height: 1.4;
 }
 
+// Terms not accepted: an action the buyer can take, not an error.
+.creditReadyBadgeInfo {
+  border-color: @InformationText;
+  background-color: @InformationBackground;
+
+  span {
+    color: @InformationText !important;
+  }
+}
+
+.consentRequiredMsg {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: @TextBody;
+  line-height: 1.4;
+}
+
+// Opens the terms in a modal (supplied by the theme), so the buyer stays on
+// the payment page. A button, not a link: there is no navigation.
+.reviewTermsBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: @ButtonPrimary;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid @ButtonPrimary;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
 // ── Order amount row ─────────────────────────────────────────────────────────
 
 .orderAmountRow {

@@ -9,6 +9,11 @@ function CreditPayment({
   getTotalValue,
   availableCredit,
   isActive = false,
+  consentRequired = false,
+  onReviewTerms,
+  overdueBlocked = false,
+  overdueAmount,
+  onPayOverdue,
   lender,
   proceedToPay,
   acceptOrder,
@@ -38,7 +43,11 @@ function CreditPayment({
   const isInsufficientCredit = (availableCredit ?? 0) < totalValue;
   const isCreditPaymentLoading = isPaymentLoading || isCreditPaymentSubmitting;
   const isPayDisabled =
-    isCreditPaymentLoading || isInsufficientCredit || !isActive;
+    isCreditPaymentLoading ||
+    isInsufficientCredit ||
+    !isActive ||
+    consentRequired ||
+    overdueBlocked;
 
   const handlePayNow = async () => {
     if (isPayDisabled) return;
@@ -65,21 +74,71 @@ function CreditPayment({
               <p className={styles.creditLabel}>
                 {t("resource.checkout.credit_available_credit")}
               </p>
+              {/* Unaccepted credit terms take precedence: it is the one block
+                  the buyer can clear themselves, without leaving checkout. */}
               <div
-                className={`${styles.creditReadyBadge} ${!isActive || isInsufficientCredit ? styles.creditReadyBadgeDanger : ""}`}
+                className={`${styles.creditReadyBadge} ${
+                  consentRequired
+                    ? styles.creditReadyBadgeInfo
+                    : overdueBlocked || !isActive || isInsufficientCredit
+                      ? styles.creditReadyBadgeDanger
+                      : ""
+                }`}
               >
                 <span aria-hidden="true">&bull;</span>
                 <span>
-                  {!isActive
-                    ? t("resource.checkout.credit_inactive")
-                    : isInsufficientCredit
-                      ? t("resource.checkout.credit_insufficient")
-                      : t("resource.checkout.credit_ready_to_use")}
+                  {consentRequired
+                    ? t("resource.checkout.credit_terms_not_accepted")
+                    : overdueBlocked
+                      ? t("resource.checkout.credit_overdue")
+                      : !isActive
+                      ? t("resource.checkout.credit_inactive")
+                      : isInsufficientCredit
+                        ? t("resource.checkout.credit_insufficient")
+                        : t("resource.checkout.credit_ready_to_use")}
                 </span>
               </div>
             </div>
             <p className={styles.creditAmount}>{formattedCredit}</p>
-            {!isActive ? (
+            {consentRequired ? (
+              <p className={styles.consentRequiredMsg} role="status">
+                {t("resource.checkout.credit_terms_not_accepted_msg")}
+                {onReviewTerms && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      className={styles.reviewTermsBtn}
+                      onClick={onReviewTerms}
+                    >
+                      {t("resource.checkout.credit_review_terms")}
+                    </button>
+                  </>
+                )}
+              </p>
+            ) : overdueBlocked ? (
+              // An overdue invoice blocks credit until it is paid; the server
+              // refuses the order too, so this only explains it up front.
+              <p className={styles.insufficientCreditMsg} role="status">
+                {overdueAmount != null
+                  ? t("resource.checkout.credit_overdue_msg", {
+                      amount: priceFormatCurrencySymbol(getCurrencySymbol, overdueAmount),
+                    })
+                  : t("resource.checkout.credit_overdue_msg_no_amount")}
+                {onPayOverdue && (
+                  <>
+                    {" "}
+                    <button
+                      type="button"
+                      className={styles.reviewTermsBtn}
+                      onClick={onPayOverdue}
+                    >
+                      {t("resource.checkout.credit_pay_overdue")}
+                    </button>
+                  </>
+                )}
+              </p>
+            ) : !isActive ? (
               <p className={styles.insufficientCreditMsg}>
                 {t("resource.checkout.credit_inactive_msg")}
               </p>
